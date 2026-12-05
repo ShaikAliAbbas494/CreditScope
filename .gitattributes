@@ -1,0 +1,8 @@
+# Fingerprint-checked artifacts: store and check out byte-for-byte (no line-ending conversion).
+# The backend and tests verify the exact SHA-256 of these files, and many of them contain Windows
+# line endings (CRLF). Without these rules, Git (with core.autocrlf) would rewrite them and the
+# fingerprints would no longer match on other systems, so the backend would refuse to start.
+models/**                      -text
+reports/**                     -text
+app_assets/**                  -text
+frontend/src/test/fixtures/**  -text

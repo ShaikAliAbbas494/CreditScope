@@ -1,0 +1,9 @@
+{
+ "generated_utc": "2026-12-05 12:23 UTC",
+ "generator": "python -m creditscope.build_app_assets",
+ "files": {
+  "input_ranges.json": "da42c443f0da1ba5c5cc1004ff78479dee0a092d90aa49c3d28bc11e2afa41f3",
+  "example_customers.json": "8d8e22acc210ad360c9691f9798deaa3a2ce6d9a256c8609e5c8775dc7c570a6",
+  "test_prediction_summary.json": "a3936eee6980cc0b579d89f4f14f46ffba846ba07f219040b095efd47bff7355"
+ }
+}

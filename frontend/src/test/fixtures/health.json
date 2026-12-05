@@ -1,0 +1,1 @@
+{"status":"ok","model_sha256":"4575557042f07cfdab07fe3d54aa30f72f758c03fe824f2b3119fdabdeed1583","trees_used":95,"trees_stored":145,"threshold":0.22131194174289703,"startup_checks":{"model_sha256_verified":true,"threshold_verified":true,"trees_used":95,"trees_stored":145,"tree_copy_max_abs_prob_diff":0.0,"examples_verified":5}}

@@ -1,0 +1,119 @@
+{
+  "purpose": "Frozen settings recorded BEFORE the test partition is read (CreditScope Step 6).",
+  "written_utc": "2026-12-05T11:14:31+00:00",
+  "rehearsal": false,
+  "fingerprints_sha256": {
+    "model": "4575557042f07cfdab07fe3d54aa30f72f758c03fe824f2b3119fdabdeed1583",
+    "metadata": "d6870312534bc7484e11ebcc6ffd69c00d41a05c8663a29d1f55684adcaf76e5",
+    "train_sample_5000": "6f99c00c441d4f506949867a00ce116105432138639ebf7420161768eb7b2d53",
+    "train_full": "95504013156321dfd24d273d1b1c5e0892ee7f79debdc235ae0adadd3eadce67",
+    "test_expected": "c5bb6405e93c775f7e4d3e5f8055872b0f59613c5b582bd239b8e67d73c9856a"
+  },
+  "expected_test_rows": 6000,
+  "xgboost": {
+    "trees_used": 95,
+    "trees_stored": 145,
+    "threshold_full_precision": "0.22131194174289703",
+    "threshold_source": "best F1 on Step 4 validation predictions (recomputed)"
+  },
+  "logistic_regression": {
+    "fit_rows": 4000,
+    "method": "train.build_logreg on Step 4 fit rows",
+    "threshold_full_precision": "0.33454975054156566"
+  },
+  "evaluation": {
+    "metrics": [
+      "roc_auc",
+      "pr_auc",
+      "ks",
+      "brier",
+      "log_loss"
+    ],
+    "xgb_thresholds_reported": [
+      "0.22131194174289703",
+      "0.5"
+    ],
+    "context_thresholds_not_used_for_selection": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 42,
+      "interval": "95% percentile"
+    },
+    "calibration": "10 equal-count bins + Wilson 95% CI + ECE; slope/intercept descriptive only (never applied)",
+    "overlap_check": "engineered 53-feature profiles, test vs train_full (24,000)"
+  },
+  "preflight_checks": [
+    {
+      "check": "fingerprint model unchanged",
+      "pass": true,
+      "detail": "4575557042f07cfd"
+    },
+    {
+      "check": "fingerprint metadata unchanged",
+      "pass": true,
+      "detail": "d6870312534bc748"
+    },
+    {
+      "check": "fingerprint train_sample_5000 unchanged",
+      "pass": true,
+      "detail": "6f99c00c441d4f50"
+    },
+    {
+      "check": "fingerprint train_full unchanged",
+      "pass": true,
+      "detail": "95504013156321df"
+    },
+    {
+      "check": "no previous final evaluation (lock file absent)",
+      "pass": true,
+      "detail": "step6.lock"
+    },
+    {
+      "check": "test file present (existence only, not opened)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline uses 95 trees; 145 stored",
+      "pass": true,
+      "detail": "95/145"
+    },
+    {
+      "check": "95-tree copy reproduces pipeline on validation; 145 trees differ",
+      "pass": true,
+      "detail": "max diff 0.0e+00"
+    },
+    {
+      "check": "XGBoost validation metrics = Step 4 metadata",
+      "pass": true,
+      "detail": "roc_auc 0.753243"
+    },
+    {
+      "check": "XGBoost threshold recomputed; rounds to Step 4 value 0.2213",
+      "pass": true,
+      "detail": "0.22131194174289703"
+    },
+    {
+      "check": "logistic regression reproduced on same 4,000 rows = Step 4 validation metrics",
+      "pass": true,
+      "detail": "roc_auc 0.737423"
+    },
+    {
+      "check": "LR threshold recomputed; rounds to Step 4 value 0.3345",
+      "pass": true,
+      "detail": "0.33454975054156566"
+    }
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "2.3.3"
+  }
+}

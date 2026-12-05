@@ -1,0 +1,90 @@
+{
+ "recorded_utc": "2026-12-05 14:53 UTC",
+ "source": "Genuine responses from the local CreditScope API (python -m creditscope.api). Bodies saved byte-for-byte; nothing edited or invented.",
+ "files": {
+  "health.json": {
+   "request": "GET /api/health",
+   "status": 200,
+   "bytes": 329,
+   "sha256": "841c0555cbd02cc66e387bbbef77c9d884b9e25680914f257f51fa43b7c30efd"
+  },
+  "model-info.json": {
+   "request": "GET /api/model-info",
+   "status": 200,
+   "bytes": 3029,
+   "sha256": "8a9c82dcc31a05cce68b8282e8665c263039689b369e6715342ff02b0d6c395e"
+  },
+  "input-schema.json": {
+   "request": "GET /api/input-schema",
+   "status": 200,
+   "bytes": 11348,
+   "sha256": "b9266aa5b324086b4778683cafdd9526020532298d77b0a7ca975cf5ef173c8b"
+  },
+  "examples.json": {
+   "request": "GET /api/examples",
+   "status": 200,
+   "bytes": 2576,
+   "sha256": "290138422875dbe83b67124bf5816308fe2b0e17b5d5fd0ae20e46b86a81769b"
+  },
+  "predict-2561.json": {
+   "request": "POST /api/predict (example 2561 inputs)",
+   "status": 200,
+   "bytes": 6061,
+   "sha256": "8cac0b8d01e510d84189805e67b663aad9fd2b3ac728ae21ea9ea4ef85a786a7"
+  },
+  "predict-20722.json": {
+   "request": "POST /api/predict (example 20722 inputs)",
+   "status": 200,
+   "bytes": 6277,
+   "sha256": "d376d6e547d69340b8c64b0f5cdbdf6661b6492ebd48f3325eb62fe0e1da7ceb"
+  },
+  "predict-422.json": {
+   "request": "POST /api/predict (example 2561 with PAY_0=10 and SEX=1)",
+   "status": 422,
+   "bytes": 197,
+   "sha256": "1b67f00f9d4e31178c56735ff075f61316eb6f459482b45c1d0850e3c1d61012"
+  },
+  "metrics-performance.json": {
+   "request": "GET /api/metrics/performance",
+   "status": 200,
+   "bytes": 21657,
+   "sha256": "b7b51bca1871c8e0460212c104b3558720a276a42cb3e7965b091413a35e7002"
+  },
+  "metrics-fairness.json": {
+   "request": "GET /api/metrics/fairness",
+   "status": 200,
+   "bytes": 203405,
+   "sha256": "a5c8cabfeb4bd2e6442cc92562b00a0eb899ef85ea2609e84b1b9ceb8697d5bf"
+  },
+  "visualization.json": {
+   "request": "GET /api/visualization/test-predictions",
+   "status": 200,
+   "bytes": 33374,
+   "sha256": "44afe36fe55f95ba7187f57a2fc3c35292cb71ab2b96b2ac6a9b63c66bbd9a17"
+  },
+  "reports.json": {
+   "request": "GET /api/reports",
+   "status": 200,
+   "bytes": 405,
+   "sha256": "9603174a4cb61374bd560177a483fa7296c03e6fceb15fe979313ac07adf559e"
+  },
+  "report-step6-test.json": {
+   "request": "GET /api/reports/step6-test",
+   "status": 200,
+   "bytes": 12573,
+   "sha256": "c170c756facdb9d1e0c8a2bfa7a0fa657c2bab1a136e85230e6476dc48d60351"
+  },
+  "report-step7-fairness.json": {
+   "request": "GET /api/reports/step7-fairness",
+   "status": 200,
+   "bytes": 34836,
+   "sha256": "520ee27fc4c0dc8a1a27eb4906ca351167f473dd326ae9f3f0d35012808fbf16"
+  },
+  "figures.json": {
+   "request": "GET /api/figures",
+   "status": 200,
+   "bytes": 1377,
+   "sha256": "c5ccd059726e5b889bbcb18810962c9a80e2d836a72e91ac63e3eef369920ee0"
+  }
+ }
+}

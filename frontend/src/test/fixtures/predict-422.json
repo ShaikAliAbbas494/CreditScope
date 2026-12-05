@@ -1,0 +1,1 @@
+{"detail":[{"loc":["body","PAY_0"],"msg":"Input should be less than or equal to 9","type":"less_than_equal"},{"loc":["body","SEX"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]}

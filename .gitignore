@@ -1,0 +1,57 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environment ---
+.venv/
+venv/
+
+# --- Secrets / local config (commit .env.example, never .env) ---
+.env
+.env.*
+!.env.example
+
+# --- Data (downloaded or generated, never committed) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- MLflow runs, registry and model artifacts ---
+mlruns/
+mlartifacts/
+mlflow.db
+# The two files the app needs ARE committed (fingerprint-checked at startup; see .gitattributes).
+# "models/*" (not "models/") so the two exceptions below can take effect.
+models/*
+!models/creditscope_xgb_pipeline.joblib
+!models/creditscope_xgb_metadata.json
+
+# --- Reports: final evaluation/fairness reports ARE committed ---
+# Only temporary output and logs inside reports/ are ignored.
+reports/tmp/
+*.log
+audit_log*.jsonl
+
+# --- Testing / tooling caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Frontend (React + Vite app in frontend/) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+!frontend/.env.example

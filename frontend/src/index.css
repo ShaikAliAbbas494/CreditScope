@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `dark` class on <html> (set by the theme toggle / index.html script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------- design tokens */
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --surface-3: #e7ecf5;
+  --border: #e1e6ef;
+  --border-strong: #cbd3e1;
+  --fg: #0d1526;
+  --fg-muted: #586379;
+  --fg-subtle: #7c879b;
+
+  --primary: #2f5bea;
+  --primary-hover: #2449c7;
+  --primary-soft: #e8eefe;
+  --primary-fg: #ffffff;
+
+  --success: #12805c;
+  --success-soft: #e3f5ee;
+  --warning: #9a5b00;
+  --warning-soft: #fdf3dc;
+  --danger: #c2362f;
+  --danger-soft: #fdecea;
+  --info: #2563a8;
+  --info-soft: #e6f0fb;
+
+  --ring: #2f5bea66;
+  --shadow: 0 1px 2px rgb(13 21 38 / 0.04), 0 4px 16px -6px rgb(13 21 38 / 0.08);
+  --sidebar: #0f1830;
+  --sidebar-fg: #c6cee0;
+  --sidebar-fg-strong: #ffffff;
+  --sidebar-active: #1d2a4d;
+  --sidebar-border: #1c2643;
+
+  /* Chart colours (dataviz reference palette, validated for this surface: CVD and contrast checks). */
+  --chart-1: #257de0; /* series 1: XGBoost / non-defaulters / lowers risk */
+  --chart-2: #f47230; /* series 2: logistic regression / defaulters */
+  --chart-raise: #ec4647; /* SHAP: raised the risk estimate */
+  --chart-lower: #257de0; /* SHAP: lowered the risk estimate */
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+  --chart-text: #666666;
+  --chart-ref: #7c879b; /* reference lines (threshold, diagonal) */
+}
+
+.dark {
+  --bg: #0a0f1d;
+  --surface: #111829;
+  --surface-2: #161f34;
+  --surface-3: #1d2840;
+  --border: #222d45;
+  --border-strong: #2f3c59;
+  --fg: #e7ebf4;
+  --fg-muted: #9aa5bc;
+  --fg-subtle: #737f97;
+
+  --primary: #6b8cff;
+  --primary-hover: #87a2ff;
+  --primary-soft: #1b2650;
+  --primary-fg: #0a0f1d;
+
+  --success: #3ccf9a;
+  --success-soft: #0f2a23;
+  --warning: #f0b44c;
+  --warning-soft: #2c2210;
+  --danger: #ff7a72;
+  --danger-soft: #34171a;
+  --info: #6cb2ff;
+  --info-soft: #11233b;
+
+  --ring: #6b8cff80;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --sidebar: #0b1122;
+  --sidebar-fg: #a9b3c9;
+  --sidebar-fg-strong: #ffffff;
+  --sidebar-active: #182343;
+  --sidebar-border: #182036;
+
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-raise: #eb6263;
+  --chart-lower: #338ced;
+  --chart-grid: #263049;
+  --chart-axis: #3a4560;
+  --chart-text: #9aa5bc;
+  --chart-ref: #8792aa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-fg-strong: var(--sidebar-fg-strong);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  --shadow-card: var(--shadow);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+}
+
+/* ---------------------------------------------------------------- base */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

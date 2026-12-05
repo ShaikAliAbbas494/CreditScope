@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creditscope"
+version = "0.1.0"
+description = "Explainable credit-default risk scoring API (educational prototype, not for real lending decisions)."
+requires-python = ">=3.12,<3.13"
+# Dependencies are managed in requirements.txt (single source of truth).
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

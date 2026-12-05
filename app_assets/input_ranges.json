@@ -1,0 +1,186 @@
+{
+ "generated_utc": "2026-12-05 12:23 UTC",
+ "description": "Range of each model input in the 4,000 rows the model was fitted on. Values outside these ranges are allowed but trigger a warning: the model has not seen such values, so its output there is extrapolation.",
+ "source": "data/processed/train_sample_5000.csv -> train.validation_split -> fit partition",
+ "source_sha256": "6f99c00c441d4f506949867a00ce116105432138639ebf7420161768eb7b2d53",
+ "rows": 4000,
+ "test_data_used": false,
+ "fields": {
+  "LIMIT_BAL": {
+   "kind": "numeric",
+   "min": 10000,
+   "max": 760000
+  },
+  "EDUCATION": {
+   "kind": "code",
+   "observed_codes": {
+    "1": 1400,
+    "2": 1870,
+    "3": 666,
+    "4": 17,
+    "5": 38,
+    "6": 9
+   }
+  },
+  "MARRIAGE": {
+   "kind": "code",
+   "observed_codes": {
+    "0": 7,
+    "1": 1761,
+    "2": 2180,
+    "3": 52
+   }
+  },
+  "AGE": {
+   "kind": "numeric",
+   "min": 21,
+   "max": 79
+  },
+  "PAY_0": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 355,
+    "-1": 756,
+    "0": 1988,
+    "1": 475,
+    "2": 354,
+    "3": 44,
+    "4": 15,
+    "5": 6,
+    "7": 4,
+    "8": 3
+   }
+  },
+  "PAY_2": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 474,
+    "-1": 810,
+    "0": 2122,
+    "1": 1,
+    "2": 514,
+    "3": 54,
+    "4": 15,
+    "5": 2,
+    "6": 5,
+    "7": 3
+   }
+  },
+  "PAY_3": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 507,
+    "-1": 794,
+    "0": 2127,
+    "2": 513,
+    "3": 35,
+    "4": 11,
+    "5": 6,
+    "6": 5,
+    "7": 2
+   }
+  },
+  "PAY_4": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 549,
+    "-1": 771,
+    "0": 2248,
+    "2": 384,
+    "3": 22,
+    "4": 14,
+    "5": 6,
+    "6": 2,
+    "7": 4
+   }
+  },
+  "PAY_5": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 554,
+    "-1": 742,
+    "0": 2327,
+    "2": 326,
+    "3": 29,
+    "4": 14,
+    "5": 3,
+    "6": 2,
+    "7": 3
+   }
+  },
+  "PAY_6": {
+   "kind": "code",
+   "observed_codes": {
+    "-2": 583,
+    "-1": 793,
+    "0": 2217,
+    "2": 368,
+    "3": 23,
+    "4": 10,
+    "5": 2,
+    "6": 1,
+    "7": 3
+   }
+  },
+  "BILL_AMT1": {
+   "kind": "numeric",
+   "min": -8187,
+   "max": 569023
+  },
+  "BILL_AMT2": {
+   "kind": "numeric",
+   "min": -24704,
+   "max": 562316
+  },
+  "BILL_AMT3": {
+   "kind": "numeric",
+   "min": -157264,
+   "max": 689643
+  },
+  "BILL_AMT4": {
+   "kind": "numeric",
+   "min": -50616,
+   "max": 572805
+  },
+  "BILL_AMT5": {
+   "kind": "numeric",
+   "min": -53007,
+   "max": 823540
+  },
+  "BILL_AMT6": {
+   "kind": "numeric",
+   "min": -150953,
+   "max": 527566
+  },
+  "PAY_AMT1": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 304815
+  },
+  "PAY_AMT2": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 580464
+  },
+  "PAY_AMT3": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 332809
+  },
+  "PAY_AMT4": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 320008
+  },
+  "PAY_AMT5": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 417990
+  },
+  "PAY_AMT6": {
+   "kind": "numeric",
+   "min": 0,
+   "max": 351282
+  }
+ }
+}
