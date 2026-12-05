@@ -5,9 +5,9 @@
  */
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { formatDecimal, formatInteger, formatInterval, formatPercent } from "../lib/format";
-import { fx, mockApi } from "../test/mockApi";
+import { fx, jsonResponse, mockApi, RAW } from "../test/mockApi";
 import { renderApp } from "../test/renderApp";
 
 describe("Overview", () => {
@@ -122,6 +122,34 @@ describe("Risk Prediction", () => {
     await user.click(screen.getByRole("button", { name: /predict risk/i }));
     expect(await screen.findByText("Prediction failed")).toBeInTheDocument();
     expect(screen.getAllByText(/Cannot reach the CreditScope API/).length).toBeGreaterThan(0);
+  });
+
+  it("in the production build, a failed prediction explains the cold start and Try again re-sends it", async () => {
+    vi.stubEnv("DEV", false);
+    const user = userEvent.setup();
+    await renderApp("/predict");
+    await user.click(await screen.findByRole("button", { name: "Load example" }));
+    mockApi("network");
+    await user.click(screen.getByRole("button", { name: /predict risk/i }));
+    const alert = (await screen.findByText("Prediction failed")).closest("[role='alert']") as HTMLElement;
+    expect(alert.textContent).toMatch(/goes to sleep after 15 minutes without use/);
+    expect(alert.textContent).not.toMatch(/python\.exe/);
+    // The backend is awake again: Try again sends the same inputs and shows the real result.
+    mockApi("ok");
+    await user.click(within(alert).getByRole("button", { name: /try again/i }));
+    expect(await screen.findByText(formatPercent(fx.predict2561.probability))).toBeInTheDocument();
+    expect(screen.queryByText("Prediction failed")).not.toBeInTheDocument();
+  });
+
+  it("a rejected input (422) gets no Try again button: retrying would not help", async () => {
+    const user = userEvent.setup();
+    await renderApp("/predict");
+    await user.click(await screen.findByRole("button", { name: "Load example" }));
+    mockApi("ok", { "/api/predict": () => jsonResponse(RAW.predict422, 422) });
+    await user.click(screen.getByRole("button", { name: /predict risk/i }));
+    await screen.findByText(/Please fix/);
+    expect(screen.queryByText("Prediction failed")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /try again/i })).not.toBeInTheDocument();
   });
 });
 

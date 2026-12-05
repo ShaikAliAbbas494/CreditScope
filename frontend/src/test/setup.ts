@@ -13,6 +13,7 @@ afterEach(() => {
   cleanup();
   clearApiCache();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs(); // tests that simulate the production build stub import.meta.env.DEV
   localStorage.clear();
   document.documentElement.classList.remove("dark");
 });

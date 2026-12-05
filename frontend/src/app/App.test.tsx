@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mockApi } from "../test/mockApi";
 import { renderApp } from "../test/renderApp";
 import { NAV_ITEMS } from "./navigation";
@@ -64,6 +64,27 @@ describe("backend not running: errors, never invented results", () => {
     for (const label of ["Test records", "ROC-AUC", "PR-AUC", "KS statistic", "Brier score"]) {
       expect(await screen.findByLabelText(`${label}: not loaded`)).toHaveTextContent("—");
     }
+  });
+
+  it.each(PAGES)("$path in the production build explains the sleeping free backend and hides the local command", async ({ path }) => {
+    vi.stubEnv("DEV", false);
+    mockApi("network");
+    await renderApp(path);
+    const main = screen.getByRole("main");
+    await waitFor(() => expect(within(main).getAllByText(/Cannot reach the CreditScope API/).length).toBeGreaterThan(0));
+    expect(main.textContent).toMatch(/goes to sleep after 15 minutes without use/);
+    expect(main.textContent).toMatch(/about a minute/);
+    expect(main.textContent).not.toMatch(/python\.exe|creditscope\.api|project folder/);
+    // Every page loads data, so each offers the retry button the message refers to.
+    expect(within(main).getAllByRole("button", { name: /try again/i }).length).toBeGreaterThan(0);
+  });
+
+  it("development build keeps the local start instructions and never mentions the hosting plan", async () => {
+    mockApi("network");
+    await renderApp("/performance");
+    const main = screen.getByRole("main");
+    await waitFor(() => expect(main.textContent).toMatch(/python\.exe -m creditscope\.api/));
+    expect(main.textContent).not.toMatch(/free hosting plan|15 minutes/);
   });
 
   it("retry loads the data once the backend is back", async () => {

@@ -1,4 +1,4 @@
-import { CalendarClock, ChartColumn, Eraser, FileSpreadsheet, ScanSearch, UserRound, Wallet } from "lucide-react";
+import { CalendarClock, ChartColumn, Eraser, FileSpreadsheet, RefreshCw, ScanSearch, UserRound, Wallet } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, ApiError } from "../api/client";
 import type { ExamplesResponse, FieldSpec, InputSchemaResponse, ModelInputName, PredictionResponse, SectionId } from "../api/types";
@@ -190,6 +190,11 @@ function PredictForm({ schema, examples }: { schema: InputSchemaResponse; exampl
             {requestError && requestError.kind !== "validation" && (
               <Alert tone="danger" title="Prediction failed" className="mb-4">
                 <ApiErrorMessage error={requestError} />
+                {requestError.kind === "network" && (
+                  <Button variant="secondary" size="sm" className="mt-3" icon={<RefreshCw className="size-4" aria-hidden />} onClick={() => void predict()}>
+                    Try again
+                  </Button>
+                )}
               </Alert>
             )}
             {predicting && !result ? (

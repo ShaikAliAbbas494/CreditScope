@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { jsonResponse, mockApi, RAW } from "../test/mockApi";
-import { api, ApiError, getCached, request } from "./client";
+import { api, ApiError, BACKEND_UNREACHABLE, getCached, request } from "./client";
 
 describe("API client", () => {
   it("returns the recorded response unchanged", async () => {
@@ -9,17 +9,23 @@ describe("API client", () => {
     expect(info.threshold).toBe(0.22131194174289703);
   });
 
-  it("reports a stopped backend as a network error with a plain message", async () => {
+  it("reports an unreachable backend as a network error with a neutral message", async () => {
     mockApi("network");
     const err = await api.health().catch((e: unknown) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect((err as ApiError).kind).toBe("network");
-    expect((err as ApiError).message).toMatch(/backend is running/);
+    // The error itself names no local command; the page decides what explanation to show.
+    expect((err as ApiError).message).toBe(BACKEND_UNREACHABLE);
   });
 
   it("treats the dev proxy's 502 as the backend being down", async () => {
     mockApi("proxy-down");
-    await expect(api.health()).rejects.toMatchObject({ kind: "network", status: 502 });
+    await expect(api.health()).rejects.toMatchObject({ kind: "network", status: 502, message: BACKEND_UNREACHABLE });
+  });
+
+  it.each([503, 504])("treats a gateway %i (e.g. a hosted backend waking up) as the backend being unavailable", async (status) => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>waking up</html>", { status, headers: { "Content-Type": "text/html" } })));
+    await expect(api.health()).rejects.toMatchObject({ kind: "network", status, message: BACKEND_UNREACHABLE });
   });
 
   it("maps a genuine 422 response to per-field messages (no values echoed)", async () => {

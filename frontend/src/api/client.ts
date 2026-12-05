@@ -45,6 +45,9 @@ export class ApiError extends Error {
 
 export const BACKEND_START_HINT = ".venv\\Scripts\\python.exe -m creditscope.api";
 
+/** Shown for every "cannot reach the backend" failure; the explanation under it depends on the build. */
+export const BACKEND_UNREACHABLE = "Cannot reach the CreditScope API.";
+
 function parseValidation(body: unknown): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   const detail = (body as ValidationErrorResponse | null)?.detail;
@@ -72,12 +75,13 @@ export async function request<T>(path: string, { method = "GET", body, signal }:
     if (signal?.aborted || (err instanceof DOMException && err.name === "AbortError")) {
       throw new ApiError("aborted", "The request was cancelled.");
     }
-    throw new ApiError("network", "Cannot reach the CreditScope API. Make sure the backend is running.");
+    throw new ApiError("network", BACKEND_UNREACHABLE);
   }
 
-  // The Vite dev proxy answers 502/503/504 when the backend is not running.
+  // 502/503/504 mean the backend is not available: the Vite dev proxy answers them when the local
+  // backend is not running, and a hosting gateway can answer them while the server starts or wakes up.
   if ([502, 503, 504].includes(response.status)) {
-    throw new ApiError("network", "Cannot reach the CreditScope API. Make sure the backend is running.", { status: response.status });
+    throw new ApiError("network", BACKEND_UNREACHABLE, { status: response.status });
   }
 
   let data: unknown = null;
